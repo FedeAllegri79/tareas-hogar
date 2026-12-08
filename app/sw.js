@@ -1,11 +1,11 @@
 // Service worker: guarda la app para que funcione sin internet.
 // La API de GitHub (sincronización) siempre va a la red.
-const VERSION = 'tar-v0.1.2'; // subir en cada versión para que los teléfonos tomen los cambios
+const VERSION = 'tar-v0.1.3'; // subir en cada versión para que los teléfonos tomen los cambios
 const SHELL = [
   './',
   'css/app.css',
-  'icons/apple-touch-icon.png',
-  'icons/icon-192.png',
+  'icons/apple-touch-icon-oscuro.png',
+  'icons/icon-oscuro-192.png',
   'icons/icon.svg',
   'index.html',
   'js/app.js',

@@ -23,8 +23,20 @@ try {
   b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? 2 : 1 });
   pg.on('pageerror', (e) => errores.push(String(e)));
-  pg.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
-  pg.on('dialog', (d) => d.accept());
+  pg.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('404')) errores.push(m.text()); }); // el 404 del repo vacío es esperado
+  pg.on('dialog', (d) => (d.type() === 'prompt' ? d.accept('contraseña-prueba-123') : d.accept()));
+  // GitHub simulado: repositorio privado vacío que guarda lo que se sube
+  let remoto = null;
+  await pg.route('https://api.github.com/**', async (r) => {
+    const u = new URL(r.request().url()), h = { 'access-control-allow-origin': '*', 'content-type': 'application/json' };
+    if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers: { ...h, 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,PUT' } });
+    if (u.pathname === '/repos/FedeAllegri79/tareas-datos') return r.fulfill({ status: 200, headers: h, body: JSON.stringify({ private: true }) });
+    if (u.pathname.endsWith('/contents/datos/tareas.enc.json')) {
+      if (r.request().method() === 'PUT') { const b = JSON.parse(r.request().postData()); remoto = { content: b.content, sha: 's' + Date.now(), encoding: 'base64' }; return r.fulfill({ status: 201, headers: h, body: JSON.stringify({ content: { sha: remoto.sha } }) }); }
+      return remoto ? r.fulfill({ status: 200, headers: h, body: JSON.stringify(remoto) }) : r.fulfill({ status: 404, headers: h, body: '{"message":"This repository is empty."}' });
+    }
+    return r.fulfill({ status: 404, headers: h, body: '{}' });
+  });
   await pg.goto(`http://localhost:${PORT}/`);
   await pg.waitForSelector('nav.tabs');
   await wait(300);
@@ -101,6 +113,15 @@ try {
   await pg.click('[data-tab="mas"]'); await pg.click('[data-go="faltas"]'); await pg.click('#fab');
   await fill('nombre', 'Dejar el mate sin lavar'); await fill('puntos', 2); await save();
   assert.ok((await main()).includes('mate'));
+
+  // Ajustes: se puede escribir el token y la contraseña, y conectar crea el archivo cifrado
+  await pg.click('[data-tab="mas"]'); await pg.click('[data-go="ajustes"]');
+  await pg.click('#tok'); await pg.keyboard.type('github_pat_prueba');
+  await pg.click('#pass'); await pg.keyboard.type('contraseña-prueba-123');
+  assert.equal(await pg.inputValue('#tok'), 'github_pat_prueba');
+  await pg.click('[data-act="connect"]'); await wait(2500);
+  assert.ok(remoto, 'subió el archivo'); assert.ok(!Buffer.from(remoto.content, 'base64').toString().includes('India'), 'cifrado');
+  assert.ok((await main()).includes('sincronizado'), 'estado sincronizado');
 
   // Resto de pantallas sin errores
   for (const v of ['retos', 'premios', 'ajustes']) { await pg.click('[data-tab="mas"]'); await pg.click(`[data-go="${v}"]`); await wait(150); assert.ok(!(await main()).includes('algo falló'), v); }

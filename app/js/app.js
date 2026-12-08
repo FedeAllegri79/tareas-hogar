@@ -7,7 +7,7 @@ import { startAutoSync, onSyncStatus, syncStatus } from './sync.js';
 import * as V from './views.js';
 import * as F from './forms.js';
 
-window.APP_VERSION = '0.1.2';
+window.APP_VERSION = '0.1.3';
 
 // modo de la barra superior: dia | semana | mes
 const VIEWS = {

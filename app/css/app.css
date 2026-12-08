@@ -256,3 +256,5 @@ main img, main table, main svg { max-width: 100%; }
 .toast.act { pointer-events: auto; display: flex; gap: 12px; align-items: center; }
 .toast .undo { border: 0; background: none; color: var(--c-retos); font-weight: 750; cursor: pointer; padding: 0; }
 .pending { border: 1px dashed var(--warn); }
+/* Token y contraseña: texto enmascarado en vez de type=password, porque iOS bloquea el campo con su "Contraseña segura" */
+.secreto { -webkit-text-security: disc; text-security: disc; }

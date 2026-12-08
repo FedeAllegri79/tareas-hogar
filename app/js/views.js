@@ -245,9 +245,9 @@ export function vAjustes(el) {
         <div class="small mut" style="margin-top:4px">Repositorio privado: <code>${esc(syncCfg.repo)}</code> · datos cifrados con tu contraseña (AES-256)</div>
         <div class="row" style="gap:8px;margin-top:8px"><button class="btn sm" data-act="sync">Sincronizar ahora</button><button class="btn sm ghost" data-act="unsync">Desconectar</button></div>`
       : `<div class="note">Comparte los datos entre los dos teléfonos a través de un repositorio <b>privado</b> de GitHub. Se cifran en el teléfono: GitHub solo guarda texto ilegible.</div>
-        <div class="field"><label>Repositorio</label><div class="ctl"><input id="repo" autocomplete="off" value="${esc(syncCfg.repo)}"></div></div>
-        <div class="field"><label>Token</label><div class="ctl"><input id="tok" type="password" autocomplete="off" placeholder="github_pat_…" value="${esc(syncCfg.token)}"></div></div>
-        <div class="field"><label>Contraseña de datos</label><div class="ctl"><input id="pass" type="password" autocomplete="new-password" placeholder="mín. 10 caracteres"></div></div>
+        <div class="field"><label>Repositorio</label><div class="ctl"><input id="repo" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(syncCfg.repo)}"></div></div>
+        <div class="field"><label>Token</label><div class="ctl"><input id="tok" class="secreto" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="github_pat_…" value="${esc(syncCfg.token)}"></div></div>
+        <div class="field"><label>Contraseña de datos</label><div class="ctl"><input id="pass" class="secreto" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="mín. 10 caracteres"></div></div>
         <div class="note">Usá una contraseña distinta de la de finanzas y nutrición. No se puede recuperar.</div>
         <button class="btn" data-act="connect">Conectar</button>`}</div>
     <div class="card"><h3>Nombres</h3><div class="field"><label>Pareja y perra</label><div class="ctl"><button class="linkbtn" data-act="nombres">${esc(P('fede'))}, ${esc(P('april'))} y ${esc(PERRO())} ›</button></div></div></div>
