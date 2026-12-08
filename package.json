@@ -1,6 +1,6 @@
 {
   "name": "tareas-hogar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "PWA de tareas del hogar de Fede y April: cada tarea suma puntos, lo que molesta resta, retos semanales, métricas y cierre mensual con ganador, con sincronización cifrada.",
   "type": "module",
