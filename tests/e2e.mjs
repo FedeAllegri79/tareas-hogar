@@ -36,6 +36,7 @@ try {
 
   // Hoy: el catálogo base está sembrado y hay atajos
   assert.ok((await main()).includes('atajos'));
+  assert.ok((await main()).includes('no está sincronizando'), 'aviso de sincronización apagada');
   assert.ok(await pg.locator('[data-reg="t-platos"]').count(), 'atajo de platos');
 
   // Fede lava los platos (+8) y pasea a India (+6) con un toque

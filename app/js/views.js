@@ -43,7 +43,10 @@ export function vHoy(el) {
   const cuenta = (id) => indiaHoy.filter((r) => r.refId === id).reduce((a, r) => a + (Number(r.cant) || 1), 0);
   const restasFav = live('faltas').filter((x) => x.activa !== false).sort((a, b) => b.puntos - a.puntos).slice(0, 4);
   const regs = d.registros.filter((r) => r.fecha === f).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-  el.innerHTML = `
+  // Sin sincronizar, cada teléfono ve solo lo suyo: se avisa arriba de todo
+  const avisoSync = !syncCfg.ok ? `<div class="callout pending"><b>Este teléfono no está sincronizando.</b> Lo que cargues no lo ve ${esc(P(otro(whoAmI())))}. <button class="linkbtn" data-go="ajustes">Conectar ›</button></div>`
+    : syncStatus.state === 'error' ? `<div class="callout pending"><b>No se pudo sincronizar.</b> ${esc(syncStatus.error || '')} <button class="linkbtn" data-go="ajustes">Ajustes ›</button></div>` : '';
+  el.innerHTML = `${avisoSync}
     <div class="duo">${PERSONAS.map((x) => `<div class="kpi" style="border-left:4px solid ${COLOR[x]}"><div class="l">${esc(P(x))}${corona(gm, x)}</div>
       <div class="v num">${pts(delDia[x].neto, true)} <span class="small mut">hoy</span></div>
       <div class="s">${n0(m[x].total)} en ${esc(D.monthLabel(ym).split(' ')[0])}${C.racha(x, hoy, d) ? ` · <span class="streak">🔥 ${C.racha(x, hoy, d)}</span>` : ''}</div></div>`).join('')}</div>
@@ -65,6 +68,7 @@ export function vHoy(el) {
     </div>`;
   bindPersona(el);
   el.onclick = (e) => {
+    const g = e.target.closest('[data-go]'); if (g) return ctx.go(g.dataset.go);
     if (e.target.closest('[data-todo]')) return F.elegir('tarea');
     if (e.target.closest('[data-restas]')) return F.elegir('falta');
     const b = e.target.closest('[data-reg]');
