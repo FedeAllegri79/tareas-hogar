@@ -1,0 +1,13 @@
+{
+  "name": "tareas-hogar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PWA de tareas del hogar de Fede y April: cada tarea suma puntos, lo que molesta resta, retos semanales, métricas y cierre mensual con ganador, con sincronización cifrada.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/calc.test.mjs",
+    "serve": "python3 -m http.server 8767 --directory app",
+    "e2e": "node tests/e2e.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
